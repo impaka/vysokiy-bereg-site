@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>Высокий Берег · Полевая ул., 13, посёлок Валга</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #f7f3e9;
+  --ink: #252b25;
+  --muted: #525a51;
+  --accent: #305340;
+  --surface: #e9e9dc;
+  --line: #cfcfc3;
+  --shape: 45% 45% .4rem .4rem / 22% 22% .4rem .4rem;
+  --display: Georgia, serif;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+body.hotel { --paper: #f1f5f8; --ink: #152938; --muted: #42586a; --accent: #18476a; --surface: #e2ecf3; --line: #c1d2de; --shape: .45rem; --display: system-ui, sans-serif; }
+body.retreat { --paper: #f0f3e7; --ink: #223025; --muted: #49584c; --accent: #345b44; --surface: #dfe9d9; --line: #bccdbe; --shape: 1.5rem; }
+body.bath { --paper: #fbf2e7; --ink: #33261c; --muted: #605145; --accent: #794229; --surface: #f0dfc8; --line: #d9c1a8; --shape: .2rem 3rem .2rem 3rem; }
+body.hostel { --paper: #f5f2fa; --ink: #2d243b; --muted: #594b66; --accent: #574277; --surface: #eae2f4; --line: #cfc1df; --shape: .75rem; --display: system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #9a5229; outline-offset: 4px; }
+h1, h2, h3, figure, p { margin: 0; }
+h1, h2 { font-family: var(--display); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.6rem, 6.5vw, 6rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: 1.15rem; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.top, .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.15rem; }
+.top { border-bottom: 1px solid var(--line); }
+.brand { color: var(--accent); font-weight: 750; }
+.top nav, .actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.section, .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+.hero { display: grid; align-items: center; gap: clamp(1.75rem, 6vw, 4rem); }
+.hero.with-photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero > div { min-width: 0; }
+.retreat .hero.with-photo > .hero-image { grid-column: 1; grid-row: 1; }
+.retreat .hero.with-photo > .hero-copy { grid-column: 2; grid-row: 1; }
+.hero-image { display: block; position: relative; overflow: hidden; background: var(--surface); border-radius: var(--shape); }
+.hero-image img { display: block; width: 100%; aspect-ratio: 1.26; object-fit: cover; }
+.guest .hero-image img { aspect-ratio: 1.06; }
+.hero.solo { background: var(--surface); padding-inline: clamp(1.25rem, 5vw, 4rem); margin-top: clamp(1rem, 4vw, 3rem); border-radius: .6rem; }
+.hero.solo h1 { max-width: 19ch; }
+.eyebrow { color: var(--accent); margin-bottom: .85rem; font-size: .88rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.lede { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 40ch; margin-top: 1.25rem; }
+.actions { margin-top: 1.5rem; }
+.button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; text-align: center; padding: .65rem 1.1rem; border-radius: .25rem; color: #fff; background: var(--accent); font-weight: 650; text-decoration: none; }
+.button:hover { filter: brightness(.9); }
+.facts { border-block: 1px solid var(--line); }
+.facts-layout, .contact-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 5vw, 4rem); }
+.facts ul { margin: 0; padding-left: 1.3rem; }
+.facts li + li { margin-top: .5rem; }
+.photo-grid, .review-grid, .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.photo-grid a { display: block; background: var(--surface); border-radius: .45rem; overflow: hidden; }
+.photo-grid img { display: block; width: 100%; aspect-ratio: 1.42; object-fit: cover; }
+.photo-grid a:hover img, .hero-image:hover img { filter: brightness(1.08); }
+.photo-grid figcaption { margin-top: .45rem; color: var(--muted); }
+.review-grid article, .catalog-grid article { border: 1px solid var(--line); border-radius: .4rem; padding: 1.25rem; }
+.review-grid p, .catalog-grid p { margin-block: .35rem; }
+.small { font-size: .875rem; color: var(--muted); }
+.contact { background: var(--surface); }
+.contact-address { font-size: 1.25rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.contact-info { display: grid; gap: .9rem; align-content: start; }
+.foot { border-top: 1px solid var(--line); color: var(--muted); }
+.foot .links { font-size: .875rem; }
+.sources { margin-top: 1.2rem; }
+.sources summary { cursor: pointer; font-weight: 650; }
+.sources .links { margin: .55rem 0 0; }
+.viewer { width: min(55rem, 100% - 1rem); max-height: 94dvh; border: 0; padding: .75rem; border-radius: .5rem; color: var(--ink); background: var(--paper); }
+.viewer::backdrop { background: #101512e8; }
+.viewer img { display: block; width: 100%; height: min(68dvh, 42rem); object-fit: contain; background: #252b25; }
+.viewer-bar, .viewer-controls { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-block: .35rem; }
+.viewer button { min-height: 2.75rem; padding-inline: .65rem; font: inherit; cursor: pointer; }
+.catalog-grid a { font-weight: 700; }
+
+/* Общая основа и разные композиции для форматов размещения. */
+:root {
+  --paper: #f8f6f1;
+  --line: #d7d2c8;
+  --surface: #eeebe3;
+  --display: "Palatino Linotype", Georgia, serif;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+body.hotel, body.hostel { --paper: #f7f7f4; --display: "Segoe UI", sans-serif; }
+body.retreat { --paper: #f6f6ed; }
+body.bath { --paper: #f6efe5; }
+h1 { font-size: clamp(2.35rem, 5.3vw, 4.7rem); letter-spacing: -.042em; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.05rem); }
+.eyebrow { text-transform: none; letter-spacing: .025em; font-weight: 600; }
+.hero-image, .hero.solo, .photo-grid a, .button, .viewer { border-radius: 0; }
+.hero.solo { background: none; margin-top: 0; padding-inline: 0; }
+.hero.solo .hero-copy { max-width: 46rem; }
+.hero-copy .lede { max-width: 45ch; }
+.guest .hero.with-photo { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.guest .hero-image img { aspect-ratio: 1.32; }
+.retreat .hero.with-photo { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 1.7rem; }
+.retreat .hero.with-photo > .hero-image, .retreat .hero.with-photo > .hero-copy { grid-area: auto; }
+.retreat .hero-image { order: -1; }
+.retreat .hero-image img { aspect-ratio: 2.45; }
+.retreat .hero-copy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; align-items: end; }
+.retreat .hero-copy .eyebrow { grid-column: 1 / -1; }
+.retreat .hero-copy .actions { grid-column: 2; }
+.hotel .hero.with-photo, .hostel .hero.with-photo { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.hotel .hero-image img, .hostel .hero-image img { aspect-ratio: 1.5; }
+.bath .hero.with-photo { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.bath .hero-image img { aspect-ratio: 1.5; }
+.review-grid { display: block; max-width: 50rem; }
+.review-grid article { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 0 1.25rem; }
+.review-grid article a { color: var(--muted); font-size: .875rem; }
+.photo-grid:has(figure:only-child) { max-width: 34rem; }
+.contact { background: none; }
+.contact > .wrap { border-top: 1px solid var(--line); }
+.directory .catalog-grid { display: block; margin-top: 2.25rem; }
+.directory .catalog-grid article { display: grid; grid-template-columns: 1.3fr 1fr .65fr; gap: .45rem 1rem; align-items: center; padding: .8rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.directory .catalog-grid a { display: inline-flex; min-height: 44px; align-items: center; }
+.top nav a { display: inline-flex; min-height: 44px; align-items: center; }
+.viewer button { min-width: 44px; }
+
+@media (max-width: 44rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero.with-photo, .facts-layout, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .retreat .hero.with-photo > .hero-copy, .retreat .hero.with-photo > .hero-image { grid-area: auto; }
+  .guest .hero.with-photo, .hotel .hero.with-photo, .hostel .hero.with-photo, .bath .hero.with-photo, .retreat .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .retreat .hero-copy .actions { grid-column: 1; }
+  .retreat .hero-image img { aspect-ratio: 1.55; }
+  .directory .catalog-grid article { grid-template-columns: 1fr; gap: 0; }
+  .directory .catalog-grid p { margin-block: 0; }
+}
+
+.edition {
+  --surface: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 24%, var(--paper));
+  --muted: var(--ink);
+  --display: "Palatino Linotype", Georgia, serif;
+  --measure: 1fr 1fr;
+  --image-ratio: 1.28;
+}
+.edition .top, .edition .feature, .edition .feature-details { width: min(100% - 3.5rem, 83rem); }
+.edition .brand { font: 600 1.3rem var(--display); }
+.edition .feature { display: grid; align-items: center; gap: clamp(1.25rem, 4vw, 4rem); padding-block: clamp(2rem, 5vw, 5rem); }
+.edition .feature.with-photo { grid-template-columns: var(--measure); }
+.edition .feature-copy { min-width: 0; }
+.edition .feature-place { color: var(--accent); margin-bottom: 1rem; font-size: .95rem; }
+.edition h1 { font-size: clamp(2.4rem, 5.2vw, 5.4rem); letter-spacing: -.035em; overflow-wrap: break-word; }
+.edition .feature-intro { margin-top: 1.25rem; max-width: 45ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+.edition .feature-photo { min-width: 0; }
+.edition .hero-image { border-radius: 0; }
+.edition .hero-image img { aspect-ratio: var(--image-ratio); object-position: var(--focus, center); }
+.edition .button { border-radius: 0; color: var(--paper); }
+.edition .feature-details { display: flex; flex-wrap: wrap; list-style: none; padding: 1rem 0; margin: 0 auto; gap: .75rem 2rem; border-block: 1px solid var(--line); }
+.edition .feature-details li { font-size: clamp(1rem, 2vw, 1.3rem); }
+.edition .facts { border-block: 0; }
+.edition .facts-layout ul { list-style: none; padding: 0; }
+.edition .facts-layout li { border-bottom: 1px solid var(--line); padding-bottom: .7rem; }
+.edition .contact { background: var(--surface); }
+.edition .contact .wrap { border: 0; }
+.edition .viewer button { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.edition .review-grid { max-width: none; }
+.edition .review-grid article a { display: inline-flex; min-height: 44px; align-items: center; }
+
+.night, .river, .winter { --image-ratio: 2.45; }
+.night .feature.with-photo, .river .feature.with-photo, .winter .feature.with-photo { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.night .feature-photo, .river .feature-photo { order: -1; }
+.night .feature-copy, .river .feature-copy { display: grid; grid-template-columns: 1.18fr 1fr; column-gap: 3rem; align-items: end; }
+.night .feature-place, .river .feature-place { grid-column: 1 / -1; }
+.night .actions, .river .actions { grid-column: 2; }
+.night .feature-intro, .river .feature-intro { margin: 0; }
+.river .feature-photo { width: min(100%, 70rem); justify-self: end; }
+.river .feature-copy { padding-top: 1.15rem; }
+.winter .feature-copy { max-width: 55rem; }
+.winter .feature-photo { margin-inline-start: clamp(0rem, 10vw, 10rem); }
+
+.hearth { --measure: minmax(0, .8fr) minmax(0, 1.2fr); --image-ratio: 1.14; }
+.hearth .feature.with-photo { gap: 0; align-items: stretch; }
+.hearth .feature-copy { padding: clamp(1.3rem, 4vw, 4rem); background: var(--surface); align-content: center; }
+.hearth .hero-image img { min-height: 100%; }
+.storybook { --measure: minmax(0, 1.2fr) minmax(0, .8fr); --image-ratio: .95; }
+.storybook .feature-photo { order: -1; }
+.storybook .feature-copy { border-bottom: 3px solid var(--accent); padding-bottom: 1.5rem; }
+.garden { --measure: minmax(0, .75fr) minmax(0, 1.25fr); --image-ratio: 1.5; }
+.garden .feature-photo { align-self: end; }
+.garden .feature-copy { margin-top: clamp(0rem, 5vw, 5rem); }
+.hotel, .green, .hostel { --display: "Segoe UI", sans-serif; }
+.hotel { --measure: minmax(0, 1.15fr) minmax(0, .85fr); --image-ratio: 1.45; }
+.hotel .feature-copy { border-inline-start: 4px solid var(--accent); padding-inline-start: clamp(1rem, 3vw, 3rem); }
+.inn { --measure: minmax(0, .9fr) minmax(0, 1.1fr); }
+.inn .feature-photo { padding: 1rem; background: var(--surface); }
+.inn .feature-copy { align-self: end; }
+.room { --measure: minmax(0, 1.15fr) minmax(0, .85fr); }
+.room .feature-photo { order: -1; }
+.room h1 { max-width: 12ch; }
+.parlor { --image-ratio: .95; --measure: minmax(0, .7fr) minmax(0, 1.3fr); }
+.parlor .feature-photo { order: -1; }
+.parlor .feature-copy { justify-self: center; max-width: 27rem; }
+.cottage .feature.with-photo { grid-template-columns: 1fr; }
+.cottage .feature-photo { width: min(100%, 62rem); }
+.cottage .hero-image img { aspect-ratio: 2.1; }
+.cottage .feature-copy { padding-inline-start: clamp(0rem, 9vw, 8rem); max-width: 55rem; }
+.bank .feature.with-photo { grid-template-columns: 1fr; text-align: center; }
+.bank .feature-photo { order: -1; }
+.bank .hero-image img { aspect-ratio: 2.7; }
+.bank .feature-intro { margin-inline: auto; }
+.bank .actions { justify-content: center; }
+.manor { --measure: minmax(0, .95fr) minmax(0, 1.05fr); --image-ratio: 1; }
+.manor .feature-photo { order: -1; }
+.manor .feature-details li { font: 1.65rem var(--display); }
+.village { --measure: minmax(0, .83fr) minmax(0, 1.17fr); }
+.village .feature-copy { background: var(--surface); padding: clamp(1.25rem, 3vw, 3rem); }
+.green { --measure: minmax(0, .85fr) minmax(0, 1.15fr); --image-ratio: 1.65; }
+.green .feature-photo { order: -1; }
+.green h1 { color: var(--accent); font-weight: 650; }
+.house { --measure: minmax(0, .75fr) minmax(0, 1.25fr); }
+.house .feature.with-photo { gap: 0; align-items: start; }
+.house .feature-copy { padding: clamp(1.2rem, 4vw, 3.25rem); }
+.house .feature-photo { border: .6rem solid var(--surface); }
+.hostel { --image-ratio: 1.65; }
+.hostel .feature-copy { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hostel .feature-details { justify-content: space-between; }
+.flat .feature-copy { padding: 1rem 0 1rem 1.5rem; border-inline-start: 5px solid var(--accent); }
+.flat h1 { max-width: 15ch; }
+.steam .feature-copy { max-width: 53rem; background: var(--surface); padding: clamp(1.25rem, 5vw, 5rem); }
+.address .feature-copy { margin-inline: auto; max-width: 40rem; text-align: center; }
+.address .feature-intro { margin-inline: auto; }
+.address .actions { justify-content: center; }
+.apartment { --measure: minmax(0, 1.15fr) minmax(0, .85fr); --image-ratio: 1.15; }
+.apartment .feature-photo { order: -1; }
+.apartment .photo-grid { grid-template-columns: 1.25fr .75fr; }
+
+@media (max-width: 48rem) {
+  .edition .top, .edition .feature, .edition .feature-details { width: calc(100% - 2rem); }
+  .edition .feature.with-photo, .night .feature-copy, .river .feature-copy, .apartment .photo-grid { grid-template-columns: minmax(0, 1fr); }
+  .night .feature-copy, .river .feature-copy { gap: .6rem; }
+  .night .actions, .river .actions { grid-column: 1; }
+  .edition .hero-image img { aspect-ratio: 1.52; }
+  .winter .feature-photo, .garden .feature-copy { margin: 0; }
+  .hearth .feature-photo { order: -1; }
+  .house .feature-copy { padding-inline: 0; }
+}
+body.edition{--paper:#16342d;--ink:#faf3e6;--accent:#eddcb7;--muted:#faf3e6;--surface:color-mix(in srgb,var(--accent) 10%,var(--paper));--line:color-mix(in srgb,var(--ink) 24%,var(--paper))}</style>
+</head><body class="edition river">
+  <header class="top wrap"><a href="#main" class="brand">Высокий Берег</a><nav class="links" aria-label="Разделы сайта"><a href="#about">Об объекте</a><a href="#gallery">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav></header>
+  <main id="main">
+    
+    <section class="feature wrap with-photo" aria-labelledby="headline">
+      <div class="feature-copy"><p class="feature-place">Полевая ул., 13, посёлок Валга</p>
+        <h1 id="headline">Домики над рекой</h1>
+        <p class="feature-intro">Глэмпинг в посёлке Валга. У домиков есть террасы и мини-кухни. На территории указаны зона барбекю и банный чан.</p>
+        <div class="actions"><a href="#contacts" class="button">Адрес и контакты</a><a href="tel:+79115190707">Позвонить</a></div>
+      </div>
+      <figure class="feature-photo"><a class="hero-image" href="assets/06-1.jpg" data-photo="0">
+    <img src="assets/06-1.jpg" alt="Глэмпинг «Высокий Берег» в посёлке Валга" fetchpriority="high"></a></figure>
+    </section>
+    <ul class="feature-details wrap" aria-label="Что есть на объекте"><li>Вид на реку</li><li>Мини-кухня</li><li>Банный чан</li></ul>
+    <section class="section wrap" id="gallery"><h2>Фотографии</h2>
+    <div class="photo-grid gallery-grid"><figure><a class="photo" href="assets/06-1.jpg" data-photo="0">
+    <img src="assets/06-1.jpg" alt="Глэмпинг «Высокий Берег» в посёлке Валга" loading="lazy"></a><figcaption>Глэмпинг «Высокий Берег» в посёлке Валга</figcaption></figure></div>
+    <div class="sources links"><a href="https://yandex.com/maps/org/vysokiy_bereg/98300404703/">Источник фотографий</a></div>
+  </section>
+<!-- ИЗМЕНЕННЫЙ БЛОК ОБ ОБЪЕКТЕ -->
+<section class="section wrap facts" id="about"><div class="facts-layout">
+    <h2>Об объекте</h2>
+    <ul>
+      <li>Уютные домики с панорамными окнами и террасами, откуда открывается захватывающий вид на реку.</li>
+      <li>Все для комфортного отдыха: кондиционеры, оборудованные мини-кухни, парковка и просторная зона барбекю.</li>
+      <li>Идеальное место для перезагрузки на природе: расслабьтесь в горячем банном чане после прогулки по живописным окрестностям.</li>
+    </ul>
+  </div></section>
+<section class="section wrap" id="reviews"><h2>Отзывы гостей</h2>
+    <p class="small">Краткий пересказ отзывов из открытых источников.</p>
+    <div class="review-grid"><article><h3>Ярославна Харабуга</h3>
+      <p>Описала вид на реку из панорамного окна, горячий чан и наличие посуды и полотенец в домике.</p><a href="https://travel.yandex.ru/hotels/vologda-oblast/vysokii-bereg/reviews/">Источник отзыва</a></article><article><h3>Мария Ивашевская</h3>
+      <p>Отметила, что в домике было тепло, а в прохладную погоду особенно понравился чан с горячей водой.</p><a href="https://travel.yandex.ru/hotels/vologda-oblast/vysokii-bereg/reviews/">Источник отзыва</a></article></div>
+  </section>
+<section class="contact" id="contacts"><div class="section wrap contact-inner">
+      <div><h2>Как добраться</h2><p class="contact-address">Полевая ул., 13, посёлок Валга</p>
+        </div>
+      <div class="contact-info">
+        <div class="links"><a href="https://yandex.ru/maps/?text=%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D1%83%D1%81%D1%82%D1%8E%D0%B3%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%2C%20%D0%9F%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2013%2C%20%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BE%D0%BA%20%D0%92%D0%B0%D0%BB%D0%B3%D0%B0">Открыть карту</a></div>
+        <p><a href="tel:+79115190707">+7 (911) 519-07-07</a></p>
+        
+        <details class="sources"><summary>Источники сведений</summary><div class="links"><a href="https://yandex.com/maps/org/vysokiy_bereg/98300404703/">Яндекс Карты</a><a href="https://travel.yandex.ru/hotels/vologda-oblast/vysokii-bereg/reviews/">Отзывы на Яндекс Путешествиях</a></div></details>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot wrap"><span>Демонстрационный сайт</span><div class="links"><a href="Исследование.md">Исследование</a></div></footer>
+  <dialog class="viewer" aria-labelledby="photo-caption">
+    <div class="viewer-bar"><p id="photo-caption" aria-live="polite"></p><button type="button" data-close autofocus>Закрыть</button></div>
+    <img alt="">
+    <style>.viewer-controls{display:none}</style>
+    <div class="viewer-controls"><button type="button" data-prev>Предыдущее фото</button><button type="button" data-next>Следующее фото</button></div>
+  </dialog><script>const viewer = document.querySelector('.viewer');
+const photos = Array.from(document.querySelectorAll('.gallery-grid [data-photo]'));
+const fullImage = viewer.querySelector('img');
+const caption = viewer.querySelector('#photo-caption');
+let current = 0;
+let opener;
+
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  const photo = photos[current];
+  fullImage.src = photo.href;
+  fullImage.alt = photo.querySelector('img').alt;
+  caption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+}
+
+if (typeof viewer.showModal === 'function') {
+  document.querySelectorAll('[data-photo]').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      opener = link;
+      showPhoto(Number(link.dataset.photo));
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+  viewer.querySelector('[data-prev]').addEventListener('click', () => showPhoto(current - 1));
+  viewer.querySelector('[data-next]').addEventListener('click', () => showPhoto(current + 1));
+  viewer.addEventListener('close', () => opener?.focus());
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showPhoto(current - 1);
+    if (event.key === 'ArrowRight') showPhoto(current + 1);
+  });
+}
+</script></body></html>
